@@ -2,6 +2,35 @@
 Changelog for package rcpputils
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.15.4 (2026-11-03)
+-------------------
+* Remove custom ament_cppcheck usage. (`#234 <https://github.com/ros2/rcpputils//issues/234>`_)
+* Contributors: Chris Lalancette
+
+2.15.3 (2026-10-23)
+-------------------
+* Remove ament_export_include_directories and ament_export_libraries calls (`#233 <https://github.com/ros2/rcpputils//issues/233>`_)
+* Use the SPDX identifier Apache-2.0 in package.xml license tags (`#231 <https://github.com/ros2/rcpputils//issues/231>`_)
+* Contributors: Michael Carroll, Tomoya Fujita
+
+2.15.2 (2026-09-15)
+-------------------
+* Include what you use (`#230 <https://github.com/ros2/rcpputils/issues/230>`_)
+* Contributors: Alejandro Hernández Cordero
+
+2.15.1 (2026-07-02)
+-------------------
+* Deprecate rcpputils::endian (`#227 <https://github.com/ros2/rcpputils/issues/227>`_)
+* Contributors: Maurice Alexander Purnawan
+
+2.15.0 (2026-05-06)
+-------------------
+
+2.14.5 (2026-04-30)
+-------------------
+* Updated note related with tl_expected (`#229 <https://github.com/ros2/rcpputils/issues/229>`_)
+* Contributors: Alejandro Hernández Cordero
+
 2.14.4 (2026-04-09)
 -------------------
 * Increase test coverage (`#222 <https://github.com/ros2/rcpputils/issues/222>`_)

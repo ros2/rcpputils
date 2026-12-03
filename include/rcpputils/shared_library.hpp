@@ -17,7 +17,6 @@
 
 #include <filesystem>
 #include <string>
-#include <stdexcept>
 
 #include "rcutils/shared_library.h"
 #include "rcpputils/visibility_control.hpp"
