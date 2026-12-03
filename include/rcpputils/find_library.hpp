@@ -55,12 +55,11 @@ std::string path_for_library(
   const std::filesystem::path & directory, const std::string & library_name);
 
 /// Overload to disambiguate string-literal calls between the std::filesystem::path
-/// and the (deprecated) std::string overloads.
+/// and the std::string overloads.
 RCPPUTILS_PUBLIC
 std::string path_for_library(const char * directory, const std::string & library_name);
 
-/// \deprecated Use the std::filesystem::path overload instead.
-[[deprecated("Use path_for_library(const std::filesystem::path &, ...) instead.")]]
+/// Overload of path_for_library taking the directory as a std::string.
 RCPPUTILS_PUBLIC
 std::string path_for_library(const std::string & directory, const std::string & library_name);
 
