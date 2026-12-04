@@ -2,6 +2,11 @@
 Changelog for package rcpputils
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.15.5 (2026-12-04)
+-------------------
+* Include std::filesystem function signature in find library and shared library (`#228 <https://github.com/ros2/rcpputils/issues/228>`_)
+* Contributors: Alejandro Hernández Cordero
+
 2.15.4 (2026-11-03)
 -------------------
 * Remove custom ament_cppcheck usage. (`#234 <https://github.com/ros2/rcpputils//issues/234>`_)
