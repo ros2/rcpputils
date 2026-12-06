@@ -21,6 +21,7 @@
 #include "gtest/gtest.h"
 
 #include "rcutils/env.h"
+#include "rcpputils/compile_warnings.hpp"
 #include "rcpputils/find_library.hpp"
 
 namespace
@@ -154,6 +155,17 @@ TEST(test_find_library, path_for_library_nonexistent_dir)
   const std::string result =
     rcpputils::path_for_library("/no/such/directory", "test_library");
   EXPECT_EQ(result, "");
+}
+
+TEST(test_find_library, path_for_library_deprecated_string_overload)
+{
+  const auto pair = test_lib_path_and_dir();
+  const std::string test_lib_dir = pair.second;
+
+  RCPPUTILS_DEPRECATION_WARNING_OFF_START;
+  EXPECT_EQ(rcpputils::path_for_library(test_lib_dir, "test_library"), pair.first);
+  EXPECT_EQ(rcpputils::path_for_library(test_lib_dir, "no_such_library_12345"), "");
+  RCPPUTILS_DEPRECATION_WARNING_OFF_STOP;
 }
 
 TEST(test_find_library, filename_for_library)

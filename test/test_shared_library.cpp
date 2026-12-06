@@ -19,6 +19,7 @@
 #include <stdexcept>
 #include <string>
 
+#include "rcpputils/compile_warnings.hpp"
 #include "rcpputils/shared_library.hpp"
 
 namespace
@@ -82,6 +83,15 @@ TEST(test_shared_library, failed_test) {
   } catch (...) {
     FAIL();
   }
+}
+
+TEST(test_shared_library, deprecated_string_constructor) {
+  const std::string library_name = rcpputils::get_platform_library_name("dummy_shared_library");
+  RCPPUTILS_DEPRECATION_WARNING_OFF_START;
+  auto library = std::make_shared<rcpputils::SharedLibrary>(library_name);
+  RCPPUTILS_DEPRECATION_WARNING_OFF_STOP;
+  EXPECT_TRUE(library->has_symbol("print_name"));
+  EXPECT_FALSE(library->get_library_path().empty());
 }
 
 TEST(test_shared_library, has_symbol_string_overload) {
