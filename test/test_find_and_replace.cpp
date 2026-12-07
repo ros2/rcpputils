@@ -88,3 +88,10 @@ TEST(test_find_and_replace, find_and_replace_various_input_types) {
 
   rcpputils::find_and_replace("foo", "foo", std::string("bar"));
 }
+
+TEST(test_find_and_replace, find_and_replace_const_char_pointer) {
+  const char * input = "foobar";
+  const char * find = "foo";
+  const char * replace = "baz";
+  EXPECT_EQ(std::string("bazbar"), rcpputils::find_and_replace(input, find, replace));
+}

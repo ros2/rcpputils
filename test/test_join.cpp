@@ -92,3 +92,8 @@ TEST(test_join, join_ints_list) {
     EXPECT_EQ("1, 2, 3", rcpputils::join(many_elements, ", "));
   }
 }
+
+TEST(test_join, join_wide_strings) {
+  const std::vector<std::wstring> many_elements{L"a", L"b", L"c"};
+  EXPECT_EQ(L"a, b, c", rcpputils::join(many_elements, L", "));
+}

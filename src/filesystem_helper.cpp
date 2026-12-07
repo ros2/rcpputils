@@ -52,7 +52,10 @@ namespace fs
 std::filesystem::path create_temporary_directory(
   const std::string & base_name, const std::filesystem::path & parent_path, size_t max_tries)
 {
-  if (base_name.find(std::filesystem::path::preferred_separator) != std::string::npos) {
+  // Windows accepts '/' as a separator too
+  if (base_name.find('/') != std::string::npos ||
+    base_name.find(std::filesystem::path::preferred_separator) != std::string::npos)
+  {
     throw std::invalid_argument("The base_name contain directory-separator");
   }
   // mersenne twister random generator engine seeded with the std::random_device

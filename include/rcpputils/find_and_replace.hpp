@@ -22,6 +22,8 @@
 #include <cstddef>
 #include <memory>
 #include <string>
+#include <type_traits>
+#include <utility>
 
 namespace rcpputils
 {
@@ -64,19 +66,21 @@ find_and_replace(
 
 namespace detail
 {
-template<typename CharT, std::size_t Length>
-std::basic_string<CharT>
-normalize_to_basic_string(const CharT (& char_string)[Length])
-{
-  return std::basic_string<CharT>(char_string);
-}
 
+/// Turn character arrays and pointers into std::basic_string, and pass anything else through.
 template<typename StringLikeT>
-StringLikeT &&
+decltype(auto)
 normalize_to_basic_string(StringLikeT && string_like)
 {
-  return string_like;
+  using DecayedT = std::decay_t<StringLikeT>;
+  if constexpr (std::is_pointer_v<DecayedT>) {
+    using CharT = std::remove_cv_t<std::remove_pointer_t<DecayedT>>;
+    return std::basic_string<CharT>(string_like);
+  } else {
+    return std::forward<StringLikeT>(string_like);
+  }
 }
+
 }  // namespace detail
 
 /// Find and replace all instances of a string with another string.
