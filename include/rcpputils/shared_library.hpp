@@ -56,11 +56,14 @@ public:
 
   /// The library is loaded in the constructor.
   /**
+   * \deprecated Use the std::filesystem::path constructor instead.
+   *
    * \param[in] library_path The library string path.
    * \throws std::bad_alloc if allocating storage for the callback fails
    * \throws std::runtime_error if there are some invalid arguments or the library
    * was not load properly
    */
+  [[deprecated("Use SharedLibrary(const std::filesystem::path &) instead")]]
   RCPPUTILS_PUBLIC
   explicit SharedLibrary(const std::string & library_path);
 

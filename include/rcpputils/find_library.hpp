@@ -60,6 +60,10 @@ RCPPUTILS_PUBLIC
 std::string path_for_library(const char * directory, const std::string & library_name);
 
 /// Overload of path_for_library taking the directory as a std::string.
+/**
+ * \deprecated Use the std::filesystem::path overload instead.
+ */
+[[deprecated("Use path_for_library(const std::filesystem::path &, const std::string &) instead")]]
 RCPPUTILS_PUBLIC
 std::string path_for_library(const std::string & directory, const std::string & library_name);
 
