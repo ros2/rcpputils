@@ -21,7 +21,9 @@
 
 #include <cassert>
 #include <cstddef>
+#include <cstdint>
 #include <stdexcept>
+#include <type_traits>
 #include <vector>
 
 namespace rcpputils
@@ -78,7 +80,13 @@ public:
   {
     size_t valid_data_count = buffer_filled_ * buffer_.size() + !buffer_filled_ * next_insert_;
     assert(valid_data_count > 0);
-    return sum_ / valid_data_count;
+    if constexpr (std::is_integral_v<T>) {
+      // Dividing a signed sum by size_t would convert the sum to unsigned
+      using WideT = std::conditional_t<std::is_signed_v<T>, std::intmax_t, std::uintmax_t>;
+      return static_cast<T>(static_cast<WideT>(sum_) / static_cast<WideT>(valid_data_count));
+    } else {
+      return sum_ / valid_data_count;
+    }
   }
 
 private:
