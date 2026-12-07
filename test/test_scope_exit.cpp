@@ -14,6 +14,9 @@
 
 #include <gtest/gtest.h>
 
+#include <functional>
+#include <utility>
+
 #include "rcpputils/scope_exit.hpp"
 
 TEST(test_scope_exit, should_run) {
@@ -61,4 +64,37 @@ TEST(test_scope_exit, code_types) {
     void operator()() {}
   };
   rcpputils::make_scope_exit(NonCopyableCode());
+}
+
+TEST(test_scope_exit, move_construct_runs_once) {
+  int runs = 0;
+  {
+    auto first = rcpputils::make_scope_exit([&runs]() {++runs;});
+    auto second = std::move(first);
+  }
+  EXPECT_EQ(1, runs);
+}
+
+TEST(test_scope_exit, move_keeps_cancellation) {
+  int runs = 0;
+  {
+    auto first = rcpputils::make_scope_exit([&runs]() {++runs;});
+    first.cancel();
+    auto second = std::move(first);
+  }
+  EXPECT_EQ(0, runs);
+}
+
+TEST(test_scope_exit, move_assign_runs_source_once) {
+  int source_runs = 0;
+  int target_runs = 0;
+  {
+    std::function<void()> source_callable = [&source_runs]() {++source_runs;};
+    std::function<void()> target_callable = [&target_runs]() {++target_runs;};
+    auto source = rcpputils::make_scope_exit(std::move(source_callable));
+    auto target = rcpputils::make_scope_exit(std::move(target_callable));
+    target = std::move(source);
+  }
+  EXPECT_EQ(1, source_runs);
+  EXPECT_EQ(0, target_runs);
 }
