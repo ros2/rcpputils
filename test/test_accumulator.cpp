@@ -79,9 +79,20 @@ TEST(TestAccumulator, negative_integers)
 
 TEST(TestAccumulator, window_larger_than_element_type)
 {
-  rcpputils::RollingMeanAccumulator<int8_t> accum(200);
+  rcpputils::RollingMeanAccumulator<int8_t> negative(200);
+  rcpputils::RollingMeanAccumulator<int8_t> positive(200);
   for (int i = 0; i < 200; ++i) {
-    accum.accumulate(i < 100 ? 1 : 0);
+    negative.accumulate(-1);
+    positive.accumulate(1);
   }
-  EXPECT_EQ(0, accum.getRollingMean());
+  EXPECT_EQ(-1, negative.getRollingMean());
+  EXPECT_EQ(1, positive.getRollingMean());
+}
+
+TEST(TestAccumulator, mean_without_data_throws)
+{
+  rcpputils::RollingMeanAccumulator<int> integers(3);
+  rcpputils::RollingMeanAccumulator<double> doubles(3);
+  EXPECT_THROW(integers.getRollingMean(), std::runtime_error);
+  EXPECT_THROW(doubles.getRollingMean(), std::runtime_error);
 }
