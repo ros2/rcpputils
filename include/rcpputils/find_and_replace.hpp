@@ -21,6 +21,7 @@
 
 #include <cstddef>
 #include <memory>
+#include <stdexcept>
 #include <string>
 #include <type_traits>
 #include <utility>
@@ -75,7 +76,11 @@ normalize_to_basic_string(StringLikeT && string_like)
   using DecayedT = std::decay_t<StringLikeT>;
   if constexpr (std::is_pointer_v<DecayedT>) {
     using CharT = std::remove_cv_t<std::remove_pointer_t<DecayedT>>;
-    return std::basic_string<CharT>(string_like);
+    const CharT * pointer = string_like;
+    if (pointer == nullptr) {
+      throw std::invalid_argument("find_and_replace: null string");
+    }
+    return std::basic_string<CharT>(pointer);
   } else {
     return std::forward<StringLikeT>(string_like);
   }
@@ -90,6 +95,7 @@ normalize_to_basic_string(StringLikeT && string_like)
  * \param[in] replace The string to substitute for each occurrence of `find`.
  * \return A copy of the input string with all instances of the string `find` replaced with the
  *   string `replace`.
+ * \throw std::invalid_argument if a character pointer is null.
  */
 template<typename InputT, typename FindT, typename ReplaceT>
 auto

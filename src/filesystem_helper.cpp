@@ -52,9 +52,10 @@ namespace fs
 std::filesystem::path create_temporary_directory(
   const std::string & base_name, const std::filesystem::path & parent_path, size_t max_tries)
 {
-  // Windows accepts '/' as a separator too
+  // Windows accepts '/' as a separator too, and a drive like "D:" would replace parent_path
   if (base_name.find('/') != std::string::npos ||
-    base_name.find(std::filesystem::path::preferred_separator) != std::string::npos)
+    base_name.find(std::filesystem::path::preferred_separator) != std::string::npos ||
+    std::filesystem::path(base_name).has_root_name())
   {
     throw std::invalid_argument("The base_name contain directory-separator");
   }

@@ -13,6 +13,7 @@
 // limitations under the License.
 
 #include <gtest/gtest.h>
+#include <stdexcept>
 #include <string>
 
 #include "rcpputils/find_and_replace.hpp"
@@ -94,4 +95,11 @@ TEST(test_find_and_replace, find_and_replace_const_char_pointer) {
   const char * find = "foo";
   const char * replace = "baz";
   EXPECT_EQ(std::string("bazbar"), rcpputils::find_and_replace(input, find, replace));
+}
+
+TEST(test_find_and_replace, find_and_replace_null_pointer_throws) {
+  const char * null = nullptr;
+  EXPECT_THROW(rcpputils::find_and_replace(null, "foo", "bar"), std::invalid_argument);
+  EXPECT_THROW(rcpputils::find_and_replace("foo", null, "bar"), std::invalid_argument);
+  EXPECT_THROW(rcpputils::find_and_replace("foo", "foo", null), std::invalid_argument);
 }
