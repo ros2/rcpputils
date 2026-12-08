@@ -39,17 +39,8 @@ struct scope_exit final
   {
   }
 
-
   scope_exit & operator=(const scope_exit &) = delete;
-  scope_exit & operator=(scope_exit && other) noexcept(
-    std::is_nothrow_move_assignable<CallableT>::value)
-  {
-    if (this != &other) {
-      callable_ = std::forward<CallableT>(other.callable_);
-      cancelled_ = std::exchange(other.cancelled_, true);
-    }
-    return *this;
-  }
+  scope_exit & operator=(scope_exit &&) = delete;
 
   ~scope_exit()
   {
