@@ -92,11 +92,17 @@ public:
  * \param[in] msg message to pass to exception when condition is false
  * \throw std::invalid_argument if the condition is not met.
  */
-inline void require_true(bool condition, const std::string & msg = "invalid argument passed")
+inline void require_true(bool condition, const char * msg = "invalid argument passed")
 {
   if (!condition) {
     throw std::invalid_argument{msg};
   }
+}
+
+/// \copydoc require_true(bool, const char *)
+inline void require_true(bool condition, const std::string & msg)
+{
+  require_true(condition, msg.c_str());
 }
 
 /**
@@ -106,11 +112,17 @@ inline void require_true(bool condition, const std::string & msg = "invalid argu
  * \param[in] msg message to pass to exception when condition is false
  * \throw rcpputils::IllegalStateException if the condition is not met.
  */
-inline void check_true(bool condition, const std::string & msg = "check reported invalid state")
+inline void check_true(bool condition, const char * msg = "check reported invalid state")
 {
   if (!condition) {
-    throw rcpputils::IllegalStateException{msg.c_str()};
+    throw rcpputils::IllegalStateException{msg};
   }
+}
+
+/// \copydoc check_true(bool, const char *)
+inline void check_true(bool condition, const std::string & msg)
+{
+  check_true(condition, msg.c_str());
 }
 
 /**
@@ -123,17 +135,22 @@ inline void check_true(bool condition, const std::string & msg = "check reported
  * \param[in] msg message to pass to exception when condition is not met.
  * \throw rcpputils::AssertionException if the macro NDEBUG is not set and the condition is not met.
  */
-inline void assert_true(bool condition, const std::string & msg = "assertion failed")
+inline void assert_true(bool condition, const char * msg = "assertion failed")
 {
-// Same macro definition used by cassert
 #ifndef NDEBUG
   if (!condition) {
-    throw rcpputils::AssertionException{msg.c_str()};
+    throw rcpputils::AssertionException{msg};
   }
 #else
   (void) condition;
   (void) msg;
 #endif
+}
+
+/// \copydoc assert_true(bool, const char *)
+inline void assert_true(bool condition, const std::string & msg)
+{
+  assert_true(condition, msg.c_str());
 }
 }  // namespace rcpputils
 

@@ -65,6 +65,7 @@ TEST(TestFilesystemHelper, create_temporary_directory)
     if (is_win32) {
       EXPECT_THROW(rcpputils::fs::create_temporary_directory("illegalchar?"), std::system_error);
       EXPECT_THROW(rcpputils::fs::create_temporary_directory("base\\name"), std::invalid_argument);
+      EXPECT_THROW(rcpputils::fs::create_temporary_directory("base/name"), std::invalid_argument);
     } else {
       EXPECT_THROW(rcpputils::fs::create_temporary_directory("base/name"), std::invalid_argument);
     }

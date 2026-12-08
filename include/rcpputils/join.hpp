@@ -20,7 +20,6 @@
 #define RCPPUTILS__JOIN_HPP_
 
 #include <algorithm>
-#include <cstring>
 #include <iterator>
 #include <sstream>
 #include <string>
@@ -48,7 +47,7 @@ join(const ContainerT<ValueT, AllocatorT> & container, const CharT * delim)
   std::copy(container.begin(), container.end(), std::ostream_iterator<ValueT, CharT>(s, delim));
   std::basic_string<CharT> result = s.str();
   if (delim) {
-    result = result.substr(0, result.length() - strlen(delim));
+    result = result.substr(0, result.length() - std::char_traits<CharT>::length(delim));
   }
   return result;
 }

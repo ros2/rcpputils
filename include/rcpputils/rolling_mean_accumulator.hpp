@@ -21,6 +21,7 @@
 
 #include <cassert>
 #include <cstddef>
+#include <stdexcept>
 #include <vector>
 
 namespace rcpputils
@@ -45,7 +46,11 @@ public:
     next_insert_(0),
     sum_(0.0),
     buffer_filled_(false)
-  {}
+  {
+    if (rolling_window_size == 0) {
+      throw std::invalid_argument("rolling_window_size must be greater than zero");
+    }
+  }
 
   /**
    * Collects the provided value in the accumulator's buffer.

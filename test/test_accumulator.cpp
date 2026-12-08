@@ -21,6 +21,7 @@
 #endif
 
 #include <cmath>
+#include <stdexcept>
 
 #include "gtest/gtest.h"
 
@@ -59,4 +60,9 @@ TEST(TestAccumulator, spam_accumulator)
     accum.accumulate(M_PI);
     EXPECT_NEAR(M_PI, accum.getRollingMean(), THRESHOLD);
   }
+}
+
+TEST(TestAccumulator, empty_window_throws)
+{
+  EXPECT_THROW(rcpputils::RollingMeanAccumulator<double>(0), std::invalid_argument);
 }
