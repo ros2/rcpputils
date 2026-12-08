@@ -18,6 +18,7 @@
 #include <memory>
 #include <stdexcept>
 #include <string>
+#include <type_traits>
 
 #include "rcpputils/compile_warnings.hpp"
 #include "rcpputils/shared_library.hpp"
@@ -140,3 +141,7 @@ TEST(test_get_platform_library_name, failed_test) {
   std::string str(2000, 'A');
   EXPECT_THROW(rcpputils::get_platform_library_name(str), std::runtime_error);
 }
+
+// Copies would unload the library and free its path twice
+static_assert(!std::is_copy_constructible<rcpputils::SharedLibrary>::value, "");
+static_assert(!std::is_copy_assignable<rcpputils::SharedLibrary>::value, "");

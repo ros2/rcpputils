@@ -71,6 +71,10 @@ public:
   RCPPUTILS_PUBLIC
   virtual ~SharedLibrary();
 
+  // Copies would unload the library and free its path twice.
+  SharedLibrary(const SharedLibrary &) = delete;
+  SharedLibrary & operator=(const SharedLibrary &) = delete;
+
   /// Unload library
   /**
   * \throws std::runtime_error if the library is not unloaded properly
