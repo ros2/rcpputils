@@ -15,6 +15,7 @@
 #ifndef RCPPUTILS__SCOPE_EXIT_HPP_
 #define RCPPUTILS__SCOPE_EXIT_HPP_
 
+#include <type_traits>
 #include <utility>
 
 #include "rcutils/macros.h"
@@ -31,10 +32,15 @@ struct scope_exit final
   }
 
   scope_exit(const scope_exit &) = delete;
-  scope_exit(scope_exit &&) = default;
+  // A moved-from scope_exit must not run the callable as well.
+  scope_exit(scope_exit && other) noexcept(std::is_nothrow_move_constructible<CallableT>::value)
+  : callable_(std::forward<CallableT>(other.callable_)),
+    cancelled_(std::exchange(other.cancelled_, true))
+  {
+  }
 
   scope_exit & operator=(const scope_exit &) = delete;
-  scope_exit & operator=(scope_exit &&) = default;
+  scope_exit & operator=(scope_exit &&) = delete;
 
   ~scope_exit()
   {
