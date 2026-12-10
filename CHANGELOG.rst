@@ -2,8 +2,8 @@
 Changelog for package rcpputils
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.16.0 (2026-12-09)
+-------------------
 * Fix small issues in join, find_and_replace, asserts and helpers (`#236 <https://github.com/ros2/rcpputils/issues/236>`_)
   - join: compile for wide strings
   - find_and_replace: accept const char * variables
