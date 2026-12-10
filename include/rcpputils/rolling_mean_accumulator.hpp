@@ -19,9 +19,10 @@
 #ifndef RCPPUTILS__ROLLING_MEAN_ACCUMULATOR_HPP_
 #define RCPPUTILS__ROLLING_MEAN_ACCUMULATOR_HPP_
 
-#include <cassert>
 #include <cstddef>
+#include <cstdint>
 #include <stdexcept>
+#include <type_traits>
 #include <vector>
 
 namespace rcpputils
@@ -72,19 +73,31 @@ public:
    * Calculates the rolling mean accumulated insofar.
    *
    * \return Rolling mean of the accumulated values.
+   * \throw std::runtime_error if nothing has been accumulated.
    */
   T
   getRollingMean() const
   {
     size_t valid_data_count = buffer_filled_ * buffer_.size() + !buffer_filled_ * next_insert_;
-    assert(valid_data_count > 0);
-    return sum_ / valid_data_count;
+    if (valid_data_count == 0) {
+      throw std::runtime_error("no values have been accumulated");
+    }
+    if constexpr (std::is_integral_v<T>) {
+      // Dividing a signed sum by size_t would convert the sum to unsigned
+      return static_cast<T>(sum_ / static_cast<SumT>(valid_data_count));
+    } else {
+      return sum_ / valid_data_count;
+    }
   }
 
 private:
+  // Integer sums are widened so they don't overflow T
+  using SumT = std::conditional_t<std::is_integral_v<T>,
+      std::conditional_t<std::is_signed_v<T>, std::intmax_t, std::uintmax_t>, T>;
+
   std::vector<T> buffer_;
   size_t next_insert_;
-  T sum_;
+  SumT sum_;
   bool buffer_filled_;
 };
 

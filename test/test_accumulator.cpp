@@ -21,6 +21,7 @@
 #endif
 
 #include <cmath>
+#include <cstdint>
 #include <stdexcept>
 
 #include "gtest/gtest.h"
@@ -65,4 +66,33 @@ TEST(TestAccumulator, spam_accumulator)
 TEST(TestAccumulator, empty_window_throws)
 {
   EXPECT_THROW(rcpputils::RollingMeanAccumulator<double>(0), std::invalid_argument);
+}
+
+TEST(TestAccumulator, negative_integers)
+{
+  rcpputils::RollingMeanAccumulator<int> accum(3);
+  for (int i = 0; i < 3; ++i) {
+    accum.accumulate(-3);
+  }
+  EXPECT_EQ(-3, accum.getRollingMean());
+}
+
+TEST(TestAccumulator, window_larger_than_element_type)
+{
+  rcpputils::RollingMeanAccumulator<int8_t> negative(200);
+  rcpputils::RollingMeanAccumulator<int8_t> positive(200);
+  for (int i = 0; i < 200; ++i) {
+    negative.accumulate(-1);
+    positive.accumulate(1);
+  }
+  EXPECT_EQ(-1, negative.getRollingMean());
+  EXPECT_EQ(1, positive.getRollingMean());
+}
+
+TEST(TestAccumulator, mean_without_data_throws)
+{
+  rcpputils::RollingMeanAccumulator<int> integers(3);
+  rcpputils::RollingMeanAccumulator<double> doubles(3);
+  EXPECT_THROW(integers.getRollingMean(), std::runtime_error);
+  EXPECT_THROW(doubles.getRollingMean(), std::runtime_error);
 }
