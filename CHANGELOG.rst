@@ -2,6 +2,22 @@
 Changelog for package rcpputils
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Fix small issues in join, find_and_replace, asserts and helpers (`#236 <https://github.com/ros2/rcpputils/issues/236>`_)
+  - join: compile for wide strings
+  - find_and_replace: accept const char * variables
+  - RollingMeanAccumulator: reject an empty window instead of dividing by zero
+  - asserts: don't construct a std::string when the check passes
+  - create_temporary_directory: reject '/' in base_name on Windows too
+* Make SharedLibrary non-copyable (`#237 <https://github.com/ros2/rcpputils/issues/237>`_)
+  A copy shares the rcutils handle, so both destructors unload the library and free its path.
+* Deprecate std::string overloads of path_for_library and SharedLibrary (`#235 <https://github.com/ros2/rcpputils/issues/235>`_)
+  Callers should pass a std::filesystem::path (or a string literal, which
+  keeps its own non-deprecated overload). Add tests that keep the
+  deprecated overloads covered.
+* Contributors: Michael Carroll
+
 2.15.5 (2026-12-04)
 -------------------
 * Include std::filesystem function signature in find library and shared library (`#228 <https://github.com/ros2/rcpputils/issues/228>`_)
