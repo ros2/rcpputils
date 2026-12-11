@@ -2,6 +2,27 @@
 Changelog for package rcpputils
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Fix the rolling mean of signed integers (`#239 <https://github.com/ros2/rcpputils/issues/239>`_)
+  * Fix small issues in join, find_and_replace, asserts and helpers
+  - join: compile for wide strings
+  - find_and_replace: accept const char * variables
+  - RollingMeanAccumulator: reject an empty window instead of dividing by zero
+  - asserts: don't construct a std::string when the check passes
+  - create_temporary_directory: reject '/' in base_name on Windows too
+  * Fix the rolling mean of signed integers
+  The sum was divided by a size_t count, which converts a negative sum to unsigned.
+  * Widen the rolling sum and throw when there is no data
+  * Reject drive names and null strings, use string_view in asserts
+  ---------
+* Don't run the scope_exit callable twice after a move (`#238 <https://github.com/ros2/rcpputils/issues/238>`_)
+  * Don't run the scope_exit callable twice after a move
+  The defaulted move operations left the source armed.
+  * Delete scope_exit move assignment
+  ---------
+* Contributors: Michael Carroll
+
 2.16.0 (2026-12-09)
 -------------------
 * Fix small issues in join, find_and_replace, asserts and helpers (`#236 <https://github.com/ros2/rcpputils/issues/236>`_)
