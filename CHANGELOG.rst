@@ -2,8 +2,8 @@
 Changelog for package rcpputils
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.16.1 (2026-12-11)
+-------------------
 * Fix the rolling mean of signed integers (`#239 <https://github.com/ros2/rcpputils/issues/239>`_)
   * Fix small issues in join, find_and_replace, asserts and helpers
   - join: compile for wide strings
